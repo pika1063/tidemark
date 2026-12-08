@@ -2,9 +2,15 @@
 import os
 import pandas as pd
 
-API_URL = os.getenv("TIDEMARK_API_URL", "").rstrip("/")
-API_KEY = os.getenv("TIDEMARK_API_KEY", "")
+def get_secret(name, default=""):
+    try:
+        import streamlit as st
+        return str(st.secrets.get(name, os.getenv(name, default)))
+    except Exception:
+        return os.getenv(name, default)
 
+API_URL = get_secret("TIDEMARK_API_URL").rstrip("/")
+API_KEY = get_secret("TIDEMARK_API_KEY")
 
 def _get(path, **params):
     import requests
