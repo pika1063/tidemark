@@ -1,0 +1,444 @@
+{
+  "ingest": {
+    "raw_rows": 1170,
+    "blank_rows_removed": 450,
+    "unparseable_dates": 0,
+    "rows_with_missing_values": 0,
+    "duplicate_dates_removed": 0,
+    "reported_days": 720,
+    "first_date": "2023-01-12",
+    "last_date": "2025-12-21"
+  },
+  "quality": {
+    "coverage": {
+      "calendar_days": 1075,
+      "reported_days": 720,
+      "missing_days": 355,
+      "reporting_rate_pct": 67.0,
+      "longest_gap_days": 9,
+      "missing_by_weekday": {
+        "Mon": 8,
+        "Tue": 4,
+        "Wed": 6,
+        "Thu": 7,
+        "Fri": 152,
+        "Sat": 154,
+        "Sun": 24
+      }
+    },
+    "reconciliation": {
+      "consecutive_day_pairs": 558,
+      "median_unexplained_hhs_change": 9.0,
+      "corr_hhs_change_vs_net_intake": 0.217
+    },
+    "transfers_gt_cbp_custody": 86,
+    "discharges_gt_hhs_care": 0,
+    "negative_values": 0,
+    "census_anomalies": 19,
+    "flags_by_rule": {
+      "transfers_gt_cbp_custody": 86,
+      "hhs_census_jump": 19,
+      "reporting_gap": 6
+    }
+  },
+  "thresholds": {
+    "strain_pct": 80,
+    "relief_pct": 20,
+    "strain_level": 8633.200000000003,
+    "relief_level": 2397.6857142857143
+  },
+  "forecast": {
+    "selected_model": "damped14",
+    "horizon_days": 14,
+    "interval": "empirical 10th-90th percentile of backtest errors",
+    "backtest_origins": 139,
+    "models": {
+      "naive": {
+        "mae": 250.4,
+        "mae_by_horizon": [
+          56.4,
+          88.4,
+          111.5,
+          145.0,
+          185.5,
+          212.1,
+          239.7,
+          270.7,
+          301.7,
+          323.0,
+          351.6,
+          382.0,
+          402.4,
+          435.9
+        ]
+      },
+      "mean7": {
+        "mae": 335.4,
+        "mae_by_horizon": [
+          150.7,
+          182.9,
+          204.4,
+          232.4,
+          263.3,
+          293.6,
+          327.1,
+          359.3,
+          384.1,
+          406.6,
+          432.9,
+          461.1,
+          484.4,
+          513.1
+        ]
+      },
+      "drift14": {
+        "mae": 244.9,
+        "mae_by_horizon": [
+          52.7,
+          80.0,
+          100.4,
+          136.6,
+          180.5,
+          197.8,
+          214.5,
+          249.4,
+          286.3,
+          315.3,
+          351.7,
+          391.7,
+          419.0,
+          452.7
+        ]
+      },
+      "damped14": {
+        "mae": 219.1,
+        "mae_by_horizon": [
+          52.2,
+          78.6,
+          95.6,
+          129.1,
+          170.4,
+          181.6,
+          197.5,
+          231.5,
+          261.0,
+          283.2,
+          307.0,
+          338.5,
+          358.1,
+          383.1
+        ]
+      }
+    }
+  },
+  "kpis_all": {
+    "days": 1075,
+    "reported_days": 720,
+    "start": "2023-01-12",
+    "end": "2025-12-21",
+    "total_under_care_latest": 2502,
+    "total_under_care_avg": 6232.0,
+    "total_under_care_peak": 11762,
+    "peak_date": "2023-12-20",
+    "cbp_latest": 18,
+    "hhs_latest": 2484,
+    "net_intake_pressure": -0.15,
+    "mean_net_intake_per_reported_day": -44.7,
+    "total_net_intake": -32212,
+    "positive_net_intake_days_pct": 33.1,
+    "volatility_index": 1.16,
+    "backlog_days": 300,
+    "backlog_days_pct": 27.9,
+    "backlog_accumulation_rate": 21.1,
+    "discharge_offset_ratio": 1.348
+  },
+  "comparison": {
+    "first_half": {
+      "days": 537,
+      "reported_days": 358,
+      "start": "2023-01-12",
+      "end": "2024-07-01",
+      "total_under_care_latest": 7058,
+      "total_under_care_avg": 8599.0,
+      "total_under_care_peak": 11762,
+      "peak_date": "2023-12-20",
+      "cbp_latest": 233,
+      "hhs_latest": 6825,
+      "net_intake_pressure": -0.19,
+      "mean_net_intake_per_reported_day": -88.6,
+      "total_net_intake": -31713,
+      "positive_net_intake_days_pct": 21.5,
+      "volatility_index": 1.34,
+      "backlog_days": 92,
+      "backlog_days_pct": 17.1,
+      "backlog_accumulation_rate": 29.8,
+      "discharge_offset_ratio": 1.481
+    },
+    "second_half": {
+      "days": 538,
+      "reported_days": 362,
+      "start": "2024-07-02",
+      "end": "2025-12-21",
+      "total_under_care_latest": 2502,
+      "total_under_care_avg": 3869.0,
+      "total_under_care_peak": 7055,
+      "peak_date": "2024-07-02",
+      "cbp_latest": 18,
+      "hhs_latest": 2484,
+      "net_intake_pressure": -0.01,
+      "mean_net_intake_per_reported_day": -1.4,
+      "total_net_intake": -499,
+      "positive_net_intake_days_pct": 44.5,
+      "volatility_index": 0.92,
+      "backlog_days": 208,
+      "backlog_days_pct": 38.7,
+      "backlog_accumulation_rate": 17.2,
+      "discharge_offset_ratio": 1.019
+    },
+    "2023": {
+      "days": 354,
+      "reported_days": 230,
+      "start": "2023-01-12",
+      "end": "2023-12-31",
+      "total_under_care_latest": 11080,
+      "total_under_care_avg": 8805.0,
+      "total_under_care_peak": 11762,
+      "peak_date": "2023-12-20",
+      "cbp_latest": 120,
+      "hhs_latest": 10960,
+      "net_intake_pressure": -0.29,
+      "mean_net_intake_per_reported_day": -131.0,
+      "total_net_intake": -30120,
+      "positive_net_intake_days_pct": 5.2,
+      "volatility_index": 1.37,
+      "backlog_days": 0,
+      "backlog_days_pct": 0.0,
+      "backlog_accumulation_rate": 0.0,
+      "discharge_offset_ratio": 1.834
+    },
+    "2024": {
+      "days": 366,
+      "reported_days": 251,
+      "start": "2024-01-01",
+      "end": "2024-12-31",
+      "total_under_care_latest": 6540,
+      "total_under_care_avg": 7295.0,
+      "total_under_care_peak": 10994,
+      "peak_date": "2024-01-01",
+      "cbp_latest": 111,
+      "hhs_latest": 6430,
+      "net_intake_pressure": 0.01,
+      "mean_net_intake_per_reported_day": 3.4,
+      "total_net_intake": 863,
+      "positive_net_intake_days_pct": 59.0,
+      "volatility_index": 1.09,
+      "backlog_days": 224,
+      "backlog_days_pct": 61.2,
+      "backlog_accumulation_rate": 27.9,
+      "discharge_offset_ratio": 0.984
+    },
+    "2025": {
+      "days": 355,
+      "reported_days": 239,
+      "start": "2025-01-01",
+      "end": "2025-12-21",
+      "total_under_care_latest": 2502,
+      "total_under_care_avg": 2569.0,
+      "total_under_care_peak": 6471,
+      "peak_date": "2025-01-01",
+      "cbp_latest": 18,
+      "hhs_latest": 2484,
+      "net_intake_pressure": -0.27,
+      "mean_net_intake_per_reported_day": -12.4,
+      "total_net_intake": -2955,
+      "positive_net_intake_days_pct": 32.6,
+      "volatility_index": 0.86,
+      "backlog_days": 76,
+      "backlog_days_pct": 21.4,
+      "backlog_accumulation_rate": 0.7,
+      "discharge_offset_ratio": 1.745
+    }
+  },
+  "sensitivity": [
+    {
+      "strain_percentile": 70,
+      "threshold_total_load": 8004,
+      "strain_days_pct": 30.0,
+      "prolonged_windows": 3,
+      "longest_window_days": 243
+    },
+    {
+      "strain_percentile": 75,
+      "threshold_total_load": 8269,
+      "strain_days_pct": 25.1,
+      "prolonged_windows": 3,
+      "longest_window_days": 167
+    },
+    {
+      "strain_percentile": 80,
+      "threshold_total_load": 8633,
+      "strain_days_pct": 20.0,
+      "prolonged_windows": 3,
+      "longest_window_days": 160
+    },
+    {
+      "strain_percentile": 85,
+      "threshold_total_load": 9167,
+      "strain_days_pct": 15.1,
+      "prolonged_windows": 1,
+      "longest_window_days": 153
+    },
+    {
+      "strain_percentile": 90,
+      "threshold_total_load": 9976,
+      "strain_days_pct": 10.0,
+      "prolonged_windows": 2,
+      "longest_window_days": 61
+    }
+  ],
+  "source_sha256": "061af0a97a1b3bda7a36f0ce8df08b6994847b0a4c402828cf2ef835d4947198",
+  "built_at": "2026-12-08T06:37:19+00:00",
+  "params": {
+    "ROLL_SHORT": 7,
+    "ROLL_LONG": 14,
+    "STRAIN_PCT": 80,
+    "RELIEF_PCT": 20,
+    "MIN_EPISODE_DAYS": 14,
+    "BACKLOG_WINDOW": 14,
+    "BACKLOG_MIN_RUN": 7,
+    "ANOMALY_Z": 4.0
+  },
+  "episodes": [
+    {
+      "kind": "strain",
+      "start": "2023-05-03",
+      "end": "2023-05-19",
+      "days": 17,
+      "mean_total_load": 8858,
+      "peak_total_load": 9084,
+      "mean_net_intake": -93.3
+    },
+    {
+      "kind": "strain",
+      "start": "2023-08-09",
+      "end": "2024-01-15",
+      "days": 160,
+      "mean_total_load": 10405,
+      "peak_total_load": 11762,
+      "mean_net_intake": -186.8
+    },
+    {
+      "kind": "strain",
+      "start": "2024-02-14",
+      "end": "2024-03-21",
+      "days": 37,
+      "mean_total_load": 8971,
+      "peak_total_load": 9327,
+      "mean_net_intake": 19.3
+    },
+    {
+      "kind": "relief",
+      "start": "2025-03-02",
+      "end": "2025-05-12",
+      "days": 72,
+      "mean_total_load": 2263,
+      "peak_total_load": 2425,
+      "mean_net_intake": -1.1
+    },
+    {
+      "kind": "relief",
+      "start": "2025-07-05",
+      "end": "2025-11-23",
+      "days": 142,
+      "mean_total_load": 2180,
+      "peak_total_load": 2421,
+      "mean_net_intake": -3.2
+    }
+  ],
+  "forecast_points": [
+    {
+      "date": "2025-12-22",
+      "yhat": 2505.0,
+      "lo": 2480.0,
+      "hi": 2620.0
+    },
+    {
+      "date": "2025-12-23",
+      "yhat": 2508.0,
+      "lo": 2409.0,
+      "hi": 2668.0
+    },
+    {
+      "date": "2025-12-24",
+      "yhat": 2511.0,
+      "lo": 2346.0,
+      "hi": 2640.0
+    },
+    {
+      "date": "2025-12-25",
+      "yhat": 2513.0,
+      "lo": 2233.0,
+      "hi": 2636.0
+    },
+    {
+      "date": "2025-12-26",
+      "yhat": 2515.0,
+      "lo": 2134.0,
+      "hi": 2626.0
+    },
+    {
+      "date": "2025-12-27",
+      "yhat": 2517.0,
+      "lo": 2142.0,
+      "hi": 2674.0
+    },
+    {
+      "date": "2025-12-28",
+      "yhat": 2518.0,
+      "lo": 2173.0,
+      "hi": 2790.0
+    },
+    {
+      "date": "2025-12-29",
+      "yhat": 2520.0,
+      "lo": 2174.0,
+      "hi": 2890.0
+    },
+    {
+      "date": "2025-12-30",
+      "yhat": 2521.0,
+      "lo": 2141.0,
+      "hi": 3004.0
+    },
+    {
+      "date": "2025-12-31",
+      "yhat": 2523.0,
+      "lo": 2037.0,
+      "hi": 2955.0
+    },
+    {
+      "date": "2026-01-01",
+      "yhat": 2524.0,
+      "lo": 1905.0,
+      "hi": 2931.0
+    },
+    {
+      "date": "2026-01-02",
+      "yhat": 2525.0,
+      "lo": 1747.0,
+      "hi": 2888.0
+    },
+    {
+      "date": "2026-01-03",
+      "yhat": 2525.0,
+      "lo": 1771.0,
+      "hi": 3011.0
+    },
+    {
+      "date": "2026-01-04",
+      "yhat": 2526.0,
+      "lo": 1758.0,
+      "hi": 3138.0
+    }
+  ]
+}
